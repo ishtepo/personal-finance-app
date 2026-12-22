@@ -1,6 +1,6 @@
 workflows:
-  ios-simulator:
-    name: iOS simulator build (unsigned)
+  ios-device:
+    name: iOS device build (unsigned)
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
@@ -10,7 +10,8 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Build iOS simulator app
-        script: flutter build ios --simulator --debug
+      - name: Build iOS app for device without signing
+        script: flutter build ios --release --no-codesign
     artifacts:
-      - build/ios/iphonesimulator/Runner.app
+      - build/ios/iphoneos/Runner.app
+      - build/ios/iphoneos/**/*.dSYM
